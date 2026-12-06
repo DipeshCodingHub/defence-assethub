@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defence Equipment Inventory</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Dashboard Header -->
+<header>
+    <h1>Defence Equipment Inventory System</h1>
+    <p>Equipment Management Dashboard</p>
+</header>
+
+<!-- Dashboard Summary -->
+<section class="dashboard">
+
+    <div class="card">
+        <h3>Total Equipment</h3>
+        <h2 id="totalEquipment">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Low Stock Items</h3>
+        <h2 id="lowStock">0</h2>
+    </div>
+
+</section>
+
+<!-- Add Equipment Form -->
+<section class="container">
+
+    <h2>Add New Equipment</h2>
+
+    <form id="equipmentForm">
+
+        <input type="number" id="equipmentId"
+               placeholder="Equipment ID" required>
+
+        <input type="text" id="equipmentName"
+               placeholder="Equipment Name" required>
+
+        <input type="number" id="quantity"
+               placeholder="Quantity" min="0" required>
+
+        <input type="text" id="condition"
+               placeholder="Condition" required>
+
+        <button type="submit">Add Equipment</button>
+
+    </form>
+
+</section>
+
+<!-- Equipment Table -->
+<section class="container">
+
+    <h2>Equipment Records</h2>
+    <input type="text" id="searchInput"
+           placeholder="Search by equipment name or ID">
+
+    <button onclick="searchEquipment()">Search</button>
+
+    <button onclick="loadEquipment()">Show All</button>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Quantity</th>
+            <th>Condition</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody id="equipmentTable">
+        <!-- JavaScript will display equipment here -->
+        </tbody>
+
+    </table>
+
+</section>
+
+<!-- Connect JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
